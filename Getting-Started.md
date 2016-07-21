@@ -8,7 +8,7 @@
 
 - <img src="http://bower.io/img/bower-logo.png" height="17">&nbsp; [Install Bower](http://bower.io/)
 ```bash
-$ npm install -g bower
+npm install -g bower
 ```
 
 **Note:** If you are new to Node or Express, we recommend to watch
@@ -21,7 +21,7 @@ here is another great tutorial for complete beginners - [Getting Started With No
 
 The easiest way to get started is to clone the repository:
 
-```bash
+``` bash
 # Get the latest snapshot
 git clone https://github.com/greenpioneersolutions/meanstackjs.git
 
