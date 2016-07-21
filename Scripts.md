@@ -2,14 +2,14 @@
 
 How to generate your own certs for https.
 
-``` 
+``` bash
 npm run generate-ssl-certs
 bash ./generate-ssl-certs.sh
 ```
 
 -----------
 Script
-```
+``` bash
 #!/bin/bash
 
 if [ ! -e index.js ]
