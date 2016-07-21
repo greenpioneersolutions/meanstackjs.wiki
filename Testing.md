@@ -3,7 +3,7 @@
 ``` bash
 npm install -g nightwatch
 nightwatch
-//or
+# or
 npm run e2e
 ```
 
@@ -12,7 +12,7 @@ npm run e2e
 ``` bash
 npm install -g karma
 karma start tests/unit/karma.test.js
-//or
+# or
 npm run karma
 ```
 
@@ -21,7 +21,7 @@ npm run karma
 ``` bash
 npm install -g mocha
 mocha tests/unit/mocha.test.js
-//or
+# or
 npm run mocha
 ```
 
@@ -30,6 +30,6 @@ npm run mocha
 ``` bash
 npm install -g standard
 standard
-//or
+# or
 npm run standard
 ```
