@@ -1,4 +1,6 @@
-### Server Structure
+### Server Structure 
+
+WORK IN PROGRESS
 
 | Name                               | Description                                                  |
 | ---------------------------------- | ------------------------------------------------------------ |
@@ -16,18 +18,92 @@
 
 
 #### How Server.Mean.Js Works
+How it works
+
+``` javascript
+
+```
+
 #### How Register.js Works
+How it works
+
+``` javascript
+
+```
+
 #### Create a route
+How it works
+
+``` javascript
+
+```
+
 #### Create a route & pass arguments
+How it works
+
+``` javascript
+
+```
+
 #### Create a Model/Schema
+How it works
+
+``` javascript
+
+```
+
 #### Create a Middleware
-#### Send Mail
-#### Get Settings
-#### Add Swagger
+How it works
+
+``` javascript
+
+```
+
 #### Create Pug Route
+How it works
+
+``` javascript
+
+```
+
 #### Create Test Spec
+How it works
+
+``` javascript
+
+```
+
+#### Send Mail
+How it works
+
+``` javascript
+
+```
+
+#### Get Settings
+How it works
+
+``` javascript
+
+```
+
+#### Add Swagger
+How it works
+
+``` javascript
+
+```
+
 #### Validate Model
+How it works
+
+``` javascript
+
+```
+
 #### Validate Route Params
+How it works
 
+``` javascript
 
-
+```
