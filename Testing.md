@@ -1,6 +1,6 @@
 ### Nightwatch / E2E
 
-```
+``` javascript
 npm install -g nightwatch
 nightwatch
 //or
@@ -9,7 +9,7 @@ npm run e2e
 
 ### Karma / Frontend
 
-```
+``` javascript
 npm install -g karma
 karma start tests/unit/karma.test.js
 //or
