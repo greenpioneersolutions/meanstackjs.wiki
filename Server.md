@@ -15,9 +15,19 @@
 | **server**/register.js             | File:This file registers all the dynamic frontend & backend modules    |
 
 
+#### How Server.Mean.Js Works
+#### How Register.js Works
 #### Create a route
-####
-####
+#### Create a route & pass arguments
+#### Create a Model/Schema
+#### Create a Middleware
+#### Send Mail
+#### Get Settings
+#### Add Swagger
+#### Create Pug Route
+#### Create Test Spec
+#### Validate Model
+#### Validate Route Params
 
 
 
