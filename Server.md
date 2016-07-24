@@ -161,6 +161,24 @@ function Register (opts, done) {
 How it works
 
 ``` javascript
+// test.routes.js
+var test = require('./test.controller.js')
+module.exports = function (app, auth, mail, settings) {
+  app.get('/api/math', test.doMath)
+  app.get('/api/query' , test.queryParameters)
+}
+// test.controller.js
+exports.queryParameters = function (req, res, next) {
+  res.status(200).send({
+    query: req.queryParameters
+  })
+}
+exports.doMath = function (req, res) {
+  var count = req.body.number * 15 
+  res.status(200).send({
+    count: count
+  })
+}
 
 ```
 
@@ -168,6 +186,23 @@ How it works
 How it works
 
 ``` javascript
+// test.routes.js
+var test = require('./test.controller.js')
+module.exports = function (app, auth, mail, settings) {
+  app.post('/api/mail', test.sendMail(mail, settings))
+}
+// test.controller.js
+exports.sendMail = function (mail, settings) {
+  return function (req, res) {
+    mail.send({
+    to: message.to,
+    subject: message.subject,
+    text: message.text
+    },function(){
+      res.status(201).send()
+    })    
+  }
+}
 
 ```
 
@@ -176,12 +211,111 @@ How it works
 
 ``` javascript
 
+var mongoose = require('mongoose')
+
+var blogSchema = mongoose.Schema({
+  created: {
+    type: Date,
+    default: Date.now
+  },
+  title: {
+    type: String,
+    trim: true
+  },
+  content: {
+    type: String,
+    trim: true
+  },
+  user: {
+    type: mongoose.Schema.ObjectId,
+    ref: 'users'
+  }
+})
+
+module.exports = blogSchema
+
+```
+
+#### Validate a Model/Schema
+How it works
+
+``` javascript
+var mongoose = require('mongoose')
+var validate = require('mongoose-validator')
+
+var userSchema = new mongoose.Schema({
+  email: {
+    type: String,
+    lowercase: true,
+    unique: true,
+    required: 'We need an email address to create your account.',
+    validate: [
+      validate({
+        validator: 'isEmail',
+        message: 'Your email address is invalid.'
+      }),
+      validate({
+        validator: 'isLength',
+        arguments: 3,
+        message: 'We need an email address to create your account.'
+      })
+    ]
+  },
+  password: {
+    type: String,
+    required: true,
+    validate: [
+      validate({
+        validator: 'isLength',
+        arguments: [ 6, 255 ],
+        message: 'Your password must be at least 6 characters.'
+      })
+    ]
+  },
+  name: {
+    type: String,
+    index: true,
+    required: 'We need a name to create your account.',
+    validate: [
+      validate({
+        validator: 'contains',
+        arguments: ' ',
+        message: 'Please use your full name.'
+      }),
+      validate({
+        validator: 'isLength',
+        arguments: 3,
+        message: 'We need a name to create your account.'
+      })
+    ]
+  }
+    
+})
+
+// Trim whitespace
+userSchema.pre('validate', function (next) {
+  var self = this
+  if (typeof self.email === 'string') {
+    self.email = self.email.trim()
+  }
+  if (typeof self.profile.name === 'string') self.profile.name = self.profile.name.trim()
+  next()
+})
+
+module.exports = userSchema
+
 ```
 
 #### Create a Middleware
 How it works
 
 ``` javascript
+// server/middleware.js
+// http://expressjs.com/en/guide/writing-middleware.html
+exports.myLogger = function (req, res, next) {
+  console.log('LOGGED');
+  next();
+};
 
 ```
 
@@ -189,6 +323,12 @@ How it works
 How it works
 
 ``` javascript
+var pug = require('pug')
+var path = require('path')
+
+app.get('/api/settings/', function (req, res) {
+    res.send(pug.renderFile(path.join(__dirname, 'setting.view.pug'), {settings: settings}))
+  })
 
 ```
 
