@@ -195,9 +195,9 @@ module.exports = function (app, auth, mail, settings) {
 exports.sendMail = function (mail, settings) {
   return function (req, res) {
     mail.send({
-    to: message.to,
-    subject: message.subject,
-    text: message.text
+    to: 'test@greenpioneersolutions.com',
+    subject: 'Test Email',
+    text: 'Test Email Text'
     },function(){
       res.status(201).send()
     })    
@@ -336,6 +336,26 @@ app.get('/api/settings/', function (req, res) {
 How it works
 
 ``` javascript
+//test.spec.js
+var assert = require('chai').assert
+var request = require('supertest')
+
+describe('USERS', function () {
+  describe('GET /api/authenticate', function () {
+    it('should be returning unauthenticated', function (done) {
+      request('localhost:3002/')
+        .get('api/authenticate')
+        .expect(200, function (err, res) {
+          if (err) return done(err)
+          assert.equal(res.body.success, false)
+          assert.equal(res.body.authenticated, false)
+          assert.equal(res.body.redirect, false)
+          done()
+        })
+    })
+  })
+})
+
 
 ```
 
@@ -343,6 +363,32 @@ How it works
 How it works
 
 ``` javascript
+var mail = require('./mail.js')
+mail.send({
+to: 'test@greenpioneersolutions.com',
+subject: 'Test Email',
+text: 'Test Email Text'
+},function(){
+  res.status(201).send()
+}) 
+//or
+// test.routes.js
+var test = require('./test.controller.js')
+module.exports = function (app, auth, mail, settings) {
+  app.post('/api/mail', test.sendMail(mail, settings))
+}
+// test.controller.js
+exports.sendMail = function (mail, settings) {
+  return function (req, res) {
+    mail.send({
+    to: 'test@greenpioneersolutions.com',
+    subject: 'Test Email',
+    text: 'Test Email Text'
+    },function(){
+      res.status(201).send()
+    })    
+  }
+}
 
 ```
 
@@ -351,19 +397,66 @@ How it works
 
 ``` javascript
 
+var settings = require('../../../configs/settings.js').get()
+//or 
+var settings = require('../../../configs/settings.js').set(swagger,false)
+
 ```
 
 #### Add Swagger
 How it works
 
 ``` javascript
+// swagger/test/models.js
+User: {
+    id: 'User',
+    required: ['email', 'password'],
+    properties: {
+      email: {
+        type: 'string',
+        description: 'Email used for authentication and notifications'
+      },
+      password: {
+        type: 'string',
+        description: 'Password of the user'
+      }
+    }
+  },
 
-```
-
-#### Validate Model
-How it works
-
-``` javascript
+// swagger/test/services.js
+var get = {
+    'spec': {
+      description: 'Authenticate operations',
+      path: '/authenticate',
+      method: 'GET',
+      summary: 'Get Authenticate',
+      notes: '',
+      type: 'User',
+      nickname: 'getAuthenticate',
+      produces: ['application/json']
+    }
+  }
+var post = {
+    'spec': {
+      description: 'Authenticate operations',
+      path: '/authenticate',
+      method: 'POST',
+      summary: 'get Token',
+      notes: '',
+      type: 'User',
+      nickname: 'createArticle',
+      produces: ['application/json'],
+      parameters: [{
+        name: 'body',
+        description: 'get User Token.',
+        required: true,
+        type: 'User',
+        paramType: 'body',
+        allowMultiple: false
+      }]
+    }
+swagger.addGet(get)
+    .addPost(post)
 
 ```
 
@@ -371,5 +464,22 @@ How it works
 How it works
 
 ``` javascript
+
+exports.test = function (req, res, next) {
+  var redirect = req.body.redirect || false
+  // check options for validate here https://github.com/ctavan/express-validator and go check our custom ones in server.mean.js
+  req.assert('email', 'Email is not valid').isEmail()
+  req.assert('password', 'Password cannot be blank').notEmpty()
+  var errors = req.validationErrors()
+  if (errors) {
+    return res.status(401).send({
+      success: false,
+      authenticated: false,
+      msg: errors[0].msg,
+      redirect: redirect
+    })
+  }
+  //reset of your functions
+}
 
 ```
