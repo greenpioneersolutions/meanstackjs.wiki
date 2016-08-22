@@ -1,6 +1,6 @@
 
 
-We are building this framework to make the developement process as simple and scalable as possible. Usable by everyone involved in software developement from User Experience Designers, Quality Assurance Engineers, Software Engineers, Frontend Developers, Backend Developers & Full Stack Engineers.
+We are building this framework to make the development process as simple and scalable as possible. Usable by everyone involved in software development from User Experience Designers, Quality Assurance Engineers, Software Engineers, Frontend Developers, Backend Developers & Full Stack Engineers.
 
 Some key features in the framework we like listed below:
 
