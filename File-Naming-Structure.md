@@ -1,4 +1,4 @@
-Framework Structure
+File Naming Structure
 -----------------
 
 ### Modules
