@@ -1,4 +1,6 @@
-More to come on the roadmap
+Welcome to those of you here reading the roadmap. we are very open to feedback and to debate what would be a great fit in the stack. With that being said lets start the conversation right here and get it planned into the start. Please feel free to create a issue/feature request.
+
+There will be more info to come later in the roadmap.
 
 Meanstackjs 1.x
 ----------------
@@ -30,3 +32,6 @@ Meanstack will try to support regardless the version
 * [Docker](https://www.docker.com/)
 * [Swagger Api](http://swagger.io/)
 * [Babel](https://babeljs.io/)(PULLED IN 1.x UNTIL LATER VERSION)
+
+Potential Mern Stack Js on the rise in the future.
+
