@@ -24,7 +24,7 @@ Some key features in the framework we like listed below:
 - Babel ES6 support(Coming Later in 1.x)
 
 
- What we want to do moving forward with this project is to layout a road map so that you can give your thoughts and let us know what we can add to make your life easier with this framework. We welcome all of those who wish to contribute and be apart of this. Join us in building Mean Stack Js
+What we want to do moving forward with this project is to layout a road map so that you can give your thoughts and let us know what we can add to make your life easier with this framework. We welcome all of those who wish to contribute and be apart of this. Join us in building Mean Stack Js
 
 ```bash
 # Get the latest snapshot
