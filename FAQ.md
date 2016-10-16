@@ -27,3 +27,14 @@ Error: connect ECONNREFUSED 127.0.0.1:27017
     at exports._exceptionWithHostPort (util.js:879:20)
     at TCPConnectWrap.afterConnect [as oncomplete] (net.js:1057:14)
 ```
+
+
+#### 3. 
+
+Have you sud­denly started get­ting the fol­low­ing error in your project?
+
+
+
+``` bash
+xcrun: error: invalid active developer path (/Library/Developer/CommandLineTools), missing xcrun at: /Library/Developer/CommandLineTools/usr/bin/xcrun
+````
