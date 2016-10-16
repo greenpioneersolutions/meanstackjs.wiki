@@ -29,12 +29,16 @@ Error: connect ECONNREFUSED 127.0.0.1:27017
 ```
 
 
-#### 3. 
+#### 3. xcrun: error: invalid active developer path (/Library/Developer/CommandLineTools), missing xcrun
 
 Have you sud­denly started get­ting the fol­low­ing error in your project?
-
-
 
 ``` bash
 xcrun: error: invalid active developer path (/Library/Developer/CommandLineTools), missing xcrun at: /Library/Developer/CommandLineTools/usr/bin/xcrun
 ````
+Solution
+
+``` bash
+xcode-select --install
+```
+[Credit](http://tips.tutorialhorizon.com/2015/10/01/xcrun-error-invalid-active-developer-path-library-developer-commandline-tools-missing-xcrun/)
