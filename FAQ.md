@@ -42,3 +42,19 @@ Solution
 xcode-select --install
 ```
 [Credit](http://tips.tutorialhorizon.com/2015/10/01/xcrun-error-invalid-active-developer-path-library-developer-commandline-tools-missing-xcrun/)
+
+#### 4. Angularjs: Error: [ng:areq] Argument 'HomeController' is not a function, got undefined
+
+This creates a new module/app:
+
+`var myApp = angular.module('myApp',[]);`
+
+While this accesses an already created module (notice the omission of the second argument):
+
+`var myApp = angular.module('myApp');`
+
+Since you use the first approach on both scripts you are basically overriding the module you previously created.
+
+On the second script being loaded, use `var myApp = angular.module('myApp');`
+
+[Credit](http://stackoverflow.com/a/25895387)
