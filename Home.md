@@ -55,7 +55,10 @@ Some key features in the framework we like listed below:
 - Swagger.io 
 - NightWatch E2E
 - Mongodb Admin Web Portal
-- Babel ES6 support(Coming Later in 1.x)
+- System Status Dashboard
+- Error Dashboard
+- Scripts Automate the entire process
+- Agenda (task scheduler)
 
 
 What we want to do moving forward with this project is to layout a road map so that you can give your thoughts and let us know what we can add to make your life easier with this framework. We welcome all of those who wish to contribute and be apart of this. Join us in building Mean Stack Js
