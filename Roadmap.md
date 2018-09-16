@@ -16,13 +16,13 @@ We will default to what supports most of versions of node, browsers & users. 1.x
 * [John Papa Angular Style](https://github.com/johnpapa/angular-styleguide/tree/master/a1)
 * [NightwatchJS](http://nightwatchjs.org/) 0.x - 1.x
 
-Meanstackjs 2.x - Goal is to support Open Source Comp
+Meanstackjs 6.x - Goal is to support Open Source Comp
 ----------------
 
 We plan to really use forward thinking technologies with the all the newest stuff.
 
 * ES6
-* [Expressjs 5](http://expressjs.com/en/guide/migrating-5.html)
+* [Expressjs 4/5](http://expressjs.com/en/guide/migrating-5.html)
 * [Boostrap 4](https://getbootstrap.com/)
 * [Angular](https://angular.io/) 5.x > 
 * [MongoDB](https://www.mongodb.com/download-center#community) 3.x - 4.x
